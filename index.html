@@ -314,6 +314,288 @@
       0% { transform: translate(-50%, -50%) rotate(-10deg) scale(1); }
       100% { transform: translate(-50%, -50%) rotate(10deg) scale(1.1); }
     }
+
+    body { cursor: none; }
+
+    .custom-cursor {
+      position: fixed;
+      pointer-events: none;
+      z-index: 10000;
+      font-size: 2.5rem;
+      transform: translate(-50%, -50%);
+      transition: font-size 0.1s, transform 0.1s;
+      filter: drop-shadow(0 0 8px #ff006e) drop-shadow(0 0 16px #3a86ff) drop-shadow(0 0 24px #ffbe0b);
+      animation: cursorSpin 0.5s linear infinite;
+    }
+
+    @keyframes cursorSpin {
+      0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+      25% { transform: translate(-50%, -50%) rotate(90deg) scale(1.3); }
+      50% { transform: translate(-50%, -50%) rotate(180deg) scale(1); }
+      75% { transform: translate(-50%, -50%) rotate(270deg) scale(1.5); }
+      100% { transform: translate(-50%, -50%) rotate(360deg) scale(1); }
+    }
+
+    .custom-cursor.clicked {
+      font-size: 4rem;
+      animation: cursorExplosion 0.3s ease-out;
+    }
+
+    @keyframes cursorExplosion {
+      0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+      50% { transform: translate(-50%, -50%) scale(3) rotate(180deg); }
+      100% { transform: translate(-50%, -50%) scale(1) rotate(360deg); }
+    }
+
+    .rainbow-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 50%;
+      mix-blend-mode: screen;
+    }
+
+    .trail-dot {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      font-size: 1.5rem;
+      transform: translate(-50%, -50%);
+    }
+
+    .click-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9997;
+    }
+
+    .click-burst span {
+      position: absolute;
+      display: inline-block;
+      animation: burstOut 0.8s ease-out forwards;
+    }
+
+    @keyframes burstOut {
+      0% { transform: translate(0, 0) scale(0) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(2) rotate(720deg); opacity: 0; }
+    }
+
+    .cursor-text {
+      position: fixed;
+      pointer-events: none;
+      z-index: 10001;
+      font-size: 0.9rem;
+      font-family: 'Comic Sans MS', cursive;
+      font-weight: bold;
+      transform: translate(-50%, -50%);
+      text-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+      animation: textFloatUp 1s ease-out forwards;
+    }
+
+    @keyframes textFloatUp {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translate(-50%, calc(-50% - 80px)) scale(1.5) rotate(var(--rot)); }
+    }
+
+    .rainbow-ring {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9996;
+      border-radius: 50%;
+      border: 4px solid;
+      transform: translate(-50%, -50%);
+      animation: ringExpand 0.6s ease-out forwards;
+    }
+
+    @keyframes ringExpand {
+      0% { width: 10px; height: 10px; opacity: 1; }
+      100% { width: 150px; height: 150px; opacity: 0; }
+    }
+
+    .brainrot-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9995;
+      font-size: 2rem;
+      animation: sparkleSpin 1s linear forwards;
+    }
+
+    @keyframes sparkleSpin {
+      0% { transform: translate(-50%, -50%) rotate(0deg) scale(0); opacity: 1; }
+      50% { transform: translate(-50%, -50%) rotate(360deg) scale(2); opacity: 1; }
+      100% { transform: translate(-50%, -50%) rotate(720deg) scale(0); opacity: 0; }
+    }
+
+    .rainbow-stack {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 50%;
+    }
+
+    #rainbow-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    .star-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9994;
+      font-size: 1.5rem;
+      animation: starFloat 1.5s ease-out forwards;
+    }
+
+    @keyframes starFloat {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0) rotate(0deg); }
+      50% { opacity: 1; transform: translate(-50%, calc(-50% - 60px)) scale(1.5) rotate(180deg); }
+      100% { opacity: 0; transform: translate(-50%, calc(-50% - 120px)) scale(0.5) rotate(360deg); }
+    }
+
+    .score-popup {
+      position: fixed;
+      z-index: 10002;
+      pointer-events: none;
+      font-family: 'Comic Sans MS', cursive;
+      font-weight: 900;
+      text-align: center;
+      animation: scoreGrow 1.5s ease-out forwards;
+    }
+
+    @keyframes scoreGrow {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5) rotate(-10deg); }
+      40% { opacity: 1; transform: translate(-50%, -50%) scale(1.8) rotate(5deg); }
+      100% { opacity: 0; transform: translate(-50%, calc(-50% - 100px)) scale(2.5) rotate(0deg); }
+    }
+
+    .black-hole {
+      position: fixed;
+      z-index: 9990;
+      pointer-events: none;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      animation: blackHoleGrow 2s ease-out forwards, blackHoleFade 8s ease-in 4s forwards;
+    }
+
+    @keyframes blackHoleFade {
+      0% { opacity: 0.8; }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.1); }
+    }
+
+    .black-hole-core {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, #000 30%, #0a0020 60%, transparent 70%);
+      box-shadow:
+        0 0 60px 30px rgba(138, 43, 226, 0.6),
+        0 0 120px 60px rgba(75, 0, 130, 0.4),
+        inset 0 0 80px rgba(0, 0, 0, 1);
+    }
+
+    .black-hole-ring {
+      position: absolute;
+      inset: -20px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      background: conic-gradient(from 0deg, #ff006e, #ffbe0b, #3a86ff, #8338ec, #00f5d4, #ff006e) border-box;
+      -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: blackHoleSpin 0.5s linear infinite;
+    }
+
+    .black-hole-ring:nth-child(2) {
+      inset: -40px;
+      animation-duration: 0.8s;
+      animation-direction: reverse;
+      opacity: 0.6;
+    }
+
+    .black-hole-ring:nth-child(3) {
+      inset: -60px;
+      animation-duration: 1.2s;
+      opacity: 0.3;
+    }
+
+    @keyframes blackHoleGrow {
+      0% { width: 10px; height: 10px; opacity: 0; }
+      30% { opacity: 1; }
+      100% { width: 300px; height: 300px; opacity: 0.8; }
+    }
+
+    @keyframes blackHoleSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .hypernova-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 99998;
+      pointer-events: none;
+      background: white;
+      animation: hypernovaFlash 1.5s ease-out forwards;
+    }
+
+    @keyframes hypernovaFlash {
+      0% { opacity: 1; }
+      10% { opacity: 1; }
+      50% { opacity: 0.8; }
+      100% { opacity: 0; }
+    }
+
+    .hypernova-ring {
+      position: fixed;
+      z-index: 99997;
+      pointer-events: none;
+      border-radius: 50%;
+      border: 6px solid;
+      transform: translate(-50%, -50%);
+      animation: hypernovaRing 2s ease-out forwards;
+    }
+
+    @keyframes hypernovaRing {
+      0% { width: 0; height: 0; opacity: 1; }
+      100% { width: 200vmax; height: 200vmax; opacity: 0; }
+    }
+
+    .pulled-to-black-hole {
+      transition: all 1.5s cubic-bezier(0.25, 0, 0.2, 1) !important;
+      opacity: 0 !important;
+      transform: scale(0) !important;
+    }
+
+    .warning-banner.hypernova-active {
+      animation: hypernovaWarning 0.3s ease-in-out infinite alternate;
+      font-size: 3rem;
+    }
+
+    @keyframes hypernovaWarning {
+      0% { transform: translate(-50%, -50%) rotate(-20deg) scale(1); color: #ff006e; }
+      100% { transform: translate(-50%, -50%) rotate(20deg) scale(1.3); color: #ffbe0b; }
+    }
+
+    .singularity-text {
+      position: fixed;
+      z-index: 99999;
+      pointer-events: none;
+      font-size: 4rem;
+      font-weight: 900;
+      font-family: 'Comic Sans MS', cursive;
+      text-align: center;
+      animation: singularityAppear 3s ease-out forwards;
+    }
+
+    @keyframes singularityAppear {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(3) rotate(-30deg); filter: hue-rotate(0deg); }
+      20% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); filter: hue-rotate(360deg); }
+      80% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); filter: hue-rotate(720deg); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.5) rotate(360deg); filter: hue-rotate(1080deg); }
+    }
   </style>
 </head>
 <body>
@@ -321,6 +603,7 @@
   <div class="scanlines"></div>
   <div class="screen-crack"></div>
   <div class="vhs-overlay"></div>
+  <canvas id="rainbow-canvas"></canvas>
 
   <div class="corner-text top-left" id="tl">REC ●</div>
   <div class="corner-text top-right" id="tr">00:00:00:00</div>
@@ -363,31 +646,69 @@
     populateBrainrot();
     setInterval(populateBrainrot, 1500);
 
+    let emojiCount = 0;
+    const EMOJI_LIMIT = 300;
+    let hypernoving = false;
+    let blackHoleActive = false;
+    let blackHoleX = 0, blackHoleY = 0;
+    let blackHoleAlive = true;
+    let scoreLevel = 0;
+
     function spawnEmoji() {
+      if (hypernoving) return;
+      emojiCount++;
+      if (emojiCount > EMOJI_LIMIT) {
+        triggerHypernova();
+        return;
+      }
       const el = document.createElement('div');
       el.className = 'floating-emoji';
       el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
       el.style.left = Math.random() * 100 + 'vw';
       el.style.animationDuration = (2 + Math.random() * 4) + 's';
       el.style.fontSize = (1.5 + Math.random() * 4) + 'rem';
+      el.dataset.alive = '1';
       document.body.appendChild(el);
-      setTimeout(() => el.remove(), 6000);
+      setTimeout(() => { el.remove(); emojiCount--; }, 6000);
     }
 
     setInterval(spawnEmoji, 150);
 
     let aura = 1000;
     let chaosMode = false;
+    const scoreMessages = ["+1000 AURA", "SKIBIDI GOD", "RIZZ MASTER", "SIGMA GRINDSET", "OHIO FINAL BOSS", "BRAINROT KING", "TOXIC RIZZ", "MEWING CHAMPION", "FANUM TAX EVADER", "BEYOND COMPREHENSION"];
     function skibidi() {
       chaosMode = !chaosMode;
       document.body.classList.toggle('chaos-mode');
 
-      aura += 69420;
+      scoreLevel++;
+      const scoreMultiplier = Math.pow(2, scoreLevel - 1);
+      const gained = 69420 * scoreMultiplier;
+      aura += gained;
       document.getElementById('aura').textContent = `+${aura.toLocaleString()}`;
       document.getElementById('rizz').textContent = chaosMode ? 'OVER 9000' : '∞';
-      document.getElementById('sigma').textContent = chaosMode ? 'ULTRA SIGMA' : 'GRINDSET';
+      document.getElementById('sigma').textContent = scoreLevel >= 5 ? 'GOD TIER' : scoreLevel >= 3 ? 'ULTRA SIGMA' : chaosMode ? 'ULTRA SIGMA' : 'GRINDSET';
+
+      const statsEl = document.querySelector('.stats');
+      const currentSize = parseFloat(getComputedStyle(statsEl).fontSize);
+      statsEl.style.fontSize = Math.min(currentSize + 2, 3) + 'rem';
+      statsEl.style.transition = 'font-size 0.3s';
 
       for (let i = 0; i < 50; i++) setTimeout(spawnEmoji, i * 30);
+
+      spawnStars(window.innerWidth / 2, window.innerHeight / 2, 20 + scoreLevel * 10);
+
+      const popup = document.createElement('div');
+      popup.className = 'score-popup';
+      popup.style.left = window.innerWidth / 2 + 'px';
+      popup.style.top = window.innerHeight / 2 - 80 + 'px';
+      popup.style.fontSize = Math.min(2 + scoreLevel * 0.5, 6) + 'rem';
+      const hue = (Date.now() / 4) % 360;
+      popup.style.color = `hsl(${hue}, 100%, 70%)`;
+      popup.style.textShadow = `0 0 20px hsl(${hue}, 100%, 60%), 0 0 40px hsl(${hue}, 100%, 50%)`;
+      popup.textContent = scoreMessages[Math.min(scoreLevel - 1, scoreMessages.length - 1)] + ` (+${gained.toLocaleString()})`;
+      document.body.appendChild(popup);
+      setTimeout(() => popup.remove(), 1500);
 
       const warning = document.getElementById('warning');
       warning.classList.add('active');
@@ -397,6 +718,24 @@
         setTimeout(() => {
           document.body.style.transform = `rotate(${Math.random() * 4 - 2}deg)`;
         }, i * 100);
+      }
+    }
+
+    function spawnStars(x, y, count) {
+      const starEmojis = ["⭐", "🌟", "✨", "💫", "🌠", "🎆", "🎇", "💥"];
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const star = document.createElement('div');
+          star.className = 'star-particle';
+          star.textContent = starEmojis[Math.floor(Math.random() * starEmojis.length)];
+          const offsetX = (Math.random() - 0.5) * 400;
+          const offsetY = (Math.random() - 0.5) * 400;
+          star.style.left = (x + offsetX) + 'px';
+          star.style.top = (y + offsetY) + 'px';
+          star.style.fontSize = (1 + Math.random() * 2) + 'rem';
+          document.body.appendChild(star);
+          setTimeout(() => star.remove(), 1500);
+        }, i * 40);
       }
     }
 
@@ -418,6 +757,341 @@
     setInterval(() => {
       document.title = titles[Math.floor(Math.random() * titles.length)];
     }, 500);
+
+    const canvas = document.getElementById('rainbow-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+
+    let rainbowSegments = [];
+    const RAINBOW_COLORS = ['#ff0000', '#ff8800', '#ffff00', '#00ff00', '#0088ff', '#8800ff', '#ff00ff'];
+    const MAX_SEGMENTS = 80;
+
+    const cursorEmojis = ["💀", "🚽", "😭", "🔥", "💯", "🗿", "😤", "👑", "🧠", "⚡", "🤡", "💅", "🫵", "☠️", "🎭", "🌀", "👁️", "🦅", "🐺", "🦈", "🌈", "🍆", "🍑", "💦", "🌟", "✨", "💫", "⭐", "🎪", "🎨"];
+    const brainrotTexts = ["SKIBIDI", "RIZZ", "GYATT", "SIGMA", "OHIO", "SUS", "BRUH", "L RATIO", "NO CAP", "BASED", "FANUM TAX", "MEWING", "SHEESH", "BUSSIN", "FR FR", "ONG", "W", "L", "GOAT", "COOKED"];
+    const trailEmojis = ["✨", "⭐", "💫", "🌈", "🔥", "💀", "👑", "⚡", "🌀", "💎", "🎵", "🎶", "🌟", "✨", "💖", "💗", "💝", "💕", "🦋", "🌸"];
+
+    let currentCursorEmoji = "💀";
+    const cursor = document.createElement('div');
+    cursor.className = 'custom-cursor';
+    cursor.textContent = currentCursorEmoji;
+    document.body.appendChild(cursor);
+
+    let mouseX = -100, mouseY = -100;
+    let prevMouseX = -100, prevMouseY = -100;
+
+    document.addEventListener('mousemove', (e) => {
+      prevMouseX = mouseX;
+      prevMouseY = mouseY;
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursor.style.left = mouseX + 'px';
+      cursor.style.top = mouseY + 'px';
+
+      if (prevMouseX > -50) {
+        rainbowSegments.push({
+          x1: prevMouseX, y1: prevMouseY,
+          x2: mouseX, y2: mouseY,
+          colorIndex: (rainbowSegments.length % RAINBOW_COLORS.length),
+          life: 1.0
+        });
+        if (rainbowSegments.length > MAX_SEGMENTS) rainbowSegments.shift();
+      }
+    });
+
+    function drawFruitNinjaRainbow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = rainbowSegments.length - 1; i >= 0; i--) {
+        const seg = rainbowSegments[i];
+        seg.life -= 0.02;
+        if (seg.life <= 0) { rainbowSegments.splice(i, 1); continue; }
+
+        for (let layer = 0; layer < RAINBOW_COLORS.length; layer++) {
+          const colorIdx = (seg.colorIndex + layer) % RAINBOW_COLORS.length;
+          ctx.beginPath();
+          ctx.moveTo(seg.x1, seg.y1 + layer * 3 - 9);
+          ctx.lineTo(seg.x2, seg.y2 + layer * 3 - 9);
+          ctx.strokeStyle = RAINBOW_COLORS[colorIdx];
+          ctx.lineWidth = 3;
+          ctx.lineCap = 'round';
+          ctx.globalAlpha = seg.life * 0.9;
+          ctx.shadowColor = RAINBOW_COLORS[colorIdx];
+          ctx.shadowBlur = 8;
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
+      }
+      requestAnimationFrame(drawFruitNinjaRainbow);
+    }
+    drawFruitNinjaRainbow();
+
+    document.addEventListener('click', (e) => {
+      currentCursorEmoji = cursorEmojis[Math.floor(Math.random() * cursorEmojis.length)];
+      cursor.textContent = currentCursorEmoji;
+      cursor.classList.add('clicked');
+      setTimeout(() => cursor.classList.remove('clicked'), 300);
+
+      spawnClickBurst(e.clientX, e.clientY);
+      spawnRainbowRing(e.clientX, e.clientY);
+      spawnBrainrotText(e.clientX, e.clientY);
+      spawnSparkles(e.clientX, e.clientY);
+
+      document.body.style.transform = `rotate(${Math.random() * 6 - 3}deg)`;
+      setTimeout(() => { document.body.style.transform = ''; }, 200);
+    });
+
+    function spawnClickBurst(x, y) {
+      const burst = document.createElement('div');
+      burst.className = 'click-burst';
+      burst.style.left = x + 'px';
+      burst.style.top = y + 'px';
+      const emojis = ["💥", "✨", "⚡", "🔥", "💀", "👑", "🌟", "💫", "🎆", "🎇", "💣", "🚨"];
+      for (let i = 0; i < 12; i++) {
+        const span = document.createElement('span');
+        const angle = (i / 12) * Math.PI * 2;
+        const dist = 60 + Math.random() * 80;
+        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        span.style.cssText = `
+          --tx: ${Math.cos(angle) * dist}px;
+          --ty: ${Math.sin(angle) * dist}px;
+          font-size: ${1.5 + Math.random() * 1.5}rem;
+        `;
+        burst.appendChild(span);
+      }
+      document.body.appendChild(burst);
+      setTimeout(() => burst.remove(), 800);
+    }
+
+    function spawnRainbowRing(x, y) {
+      for (let i = 0; i < 3; i++) {
+        const ring = document.createElement('div');
+        ring.className = 'rainbow-ring';
+        const hue = (Date.now() / 2 + i * 60) % 360;
+        ring.style.cssText = `
+          left: ${x}px;
+          top: ${y}px;
+          border-color: hsl(${hue}, 100%, 60%);
+          box-shadow: 0 0 20px hsl(${hue}, 100%, 60%), inset 0 0 20px hsl(${hue}, 100%, 60%);
+          animation-delay: ${i * 0.1}s;
+        `;
+        document.body.appendChild(ring);
+        setTimeout(() => ring.remove(), 700);
+      }
+    }
+
+    function spawnBrainrotText(x, y) {
+      const text = document.createElement('div');
+      text.className = 'cursor-text';
+      text.textContent = brainrotTexts[Math.floor(Math.random() * brainrotTexts.length)];
+      const hue = (Date.now() / 4) % 360;
+      text.style.cssText = `
+        left: ${x}px;
+        top: ${y}px;
+        color: hsl(${hue}, 100%, 70%);
+        --rot: ${Math.random() * 30 - 15}deg;
+      `;
+      document.body.appendChild(text);
+      setTimeout(() => text.remove(), 1000);
+    }
+
+    function spawnSparkles(x, y) {
+      for (let i = 0; i < 8; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'brainrot-sparkle';
+        sparkle.textContent = ["💀", "🚽", "🔥", "👑", "⚡", "🌈", "💎", "🎭"][i % 8];
+        const angle = (i / 8) * Math.PI * 2;
+        const dist = 40 + Math.random() * 50;
+        sparkle.style.cssText = `
+          left: ${x + Math.cos(angle) * dist}px;
+          top: ${y + Math.sin(angle) * dist}px;
+          animation-delay: ${i * 0.05}s;
+        `;
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 1100);
+      }
+    }
+
+    setInterval(() => {
+      if (!blackHoleActive || !blackHoleAlive) return;
+      document.querySelectorAll('.floating-emoji, .cursor-text, .brainrot-sparkle').forEach(el => {
+        if (el.dataset.eaten) return;
+        const rect = el.getBoundingClientRect();
+        const ex = rect.left + rect.width / 2;
+        const ey = rect.top + rect.height / 2;
+        const dx = blackHoleX - ex;
+        const dy = blackHoleY - ey;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 800 && dist > 5) {
+          const force = Math.min(25, 400 / (dist + 10));
+          const curLeft = parseFloat(el.style.left) || ex;
+          const curTop = parseFloat(el.style.top) || ey;
+          el.style.transition = 'none';
+          el.style.left = (curLeft + (dx / dist) * force) + 'px';
+          el.style.top = (curTop + (dy / dist) * force) + 'px';
+          const scale = Math.max(0.1, dist / 800);
+          el.style.transform = `scale(${scale}) rotate(${Date.now() / 50}deg)`;
+          if (dist < 20) {
+            el.dataset.eaten = '1';
+            emojiCount--;
+            el.style.transition = 'all 0.15s';
+            el.style.transform = 'scale(0)';
+            el.style.opacity = '0';
+            setTimeout(() => el.remove(), 150);
+          }
+        }
+      });
+    }, 30);
+
+    function triggerHypernova() {
+      hypernoving = true;
+
+      const warning = document.getElementById('warning');
+      warning.textContent = '⚠️ TOO MUCH BRAINROT — REALITY COLLAPSING ⚠️';
+      warning.classList.add('active');
+
+      let countdown = 5;
+      warning.textContent = `💀 HYPERNOVA IN ${countdown} 💀`;
+      warning.style.fontSize = '2.5rem';
+
+      const countdownInterval = setInterval(() => {
+        countdown--;
+        if (countdown > 0) {
+          warning.textContent = `💀 HYPERNOVA IN ${countdown} 💀`;
+          document.body.style.filter = `brightness(${1 + (5 - countdown) * 0.5}) hue-rotate(${countdown * 60}deg)`;
+          for (let i = 0; i < 10; i++) setTimeout(spawnEmoji, i * 50);
+        } else {
+          clearInterval(countdownInterval);
+          warning.textContent = '💀💀💀 HYPERNOVA NOW 💀💀💀';
+          warning.classList.add('hypernova-active');
+
+          document.body.style.transition = 'none';
+          document.body.style.filter = 'brightness(5) saturate(8) contrast(3)';
+
+          setTimeout(() => {
+            for (let f = 0; f < 8; f++) {
+              setTimeout(() => {
+                const flash = document.createElement('div');
+                flash.className = 'hypernova-flash';
+                flash.style.background = `hsl(${f * 45}, 100%, 80%)`;
+                flash.style.animationDuration = '0.5s';
+                document.body.appendChild(flash);
+                setTimeout(() => flash.remove(), 500);
+              }, f * 150);
+            }
+
+            for (let r = 0; r < 12; r++) {
+              setTimeout(() => {
+                const ring = document.createElement('div');
+                ring.className = 'hypernova-ring';
+                ring.style.left = '50%';
+                ring.style.top = '50%';
+                ring.style.borderColor = `hsl(${r * 30}, 100%, ${50 + r * 4}%)`;
+                ring.style.borderWidth = `${4 + r}px`;
+                ring.style.boxShadow = `0 0 30px hsl(${r * 30}, 100%, 60%), inset 0 0 30px hsl(${r * 30}, 100%, 60%)`;
+                document.body.appendChild(ring);
+                setTimeout(() => ring.remove(), 3000);
+              }, r * 250);
+            }
+
+            document.querySelectorAll('.floating-emoji').forEach(el => {
+              el.style.transition = 'all 2s cubic-bezier(0.25, 0, 0.2, 1)';
+              el.style.left = '50%';
+              el.style.top = '50%';
+              el.style.opacity = '0';
+              el.style.transform = 'scale(0) rotate(1080deg)';
+            });
+
+            setTimeout(() => {
+              warning.classList.remove('hypernova-active');
+              warning.textContent = '⚠️ SINGULARITY FORMED ⚠️';
+
+              document.body.style.transition = 'filter 1s';
+              document.body.style.filter = '';
+
+              setTimeout(() => {
+                spawnBlackHole(window.innerWidth / 2, window.innerHeight / 2);
+
+                setTimeout(() => {
+                  warning.classList.remove('active');
+                  hypernoving = false;
+                  emojiCount = 0;
+                }, 5000);
+              }, 800);
+            }, 2000);
+          }, 300);
+        }
+      }, 1000);
+    }
+
+    function spawnBlackHole(x, y) {
+      blackHoleActive = true;
+      blackHoleAlive = true;
+      blackHoleX = x;
+      blackHoleY = y;
+
+      const bh = document.createElement('div');
+      bh.className = 'black-hole';
+      bh.id = 'black-hole';
+      bh.style.left = x + 'px';
+      bh.style.top = y + 'px';
+      bh.innerHTML = `
+        <div class="black-hole-core"></div>
+        <div class="black-hole-ring"></div>
+        <div class="black-hole-ring"></div>
+        <div class="black-hole-ring"></div>
+      `;
+      document.body.appendChild(bh);
+
+      let bhMove = setInterval(() => {
+        if (!blackHoleAlive) { clearInterval(bhMove); return; }
+        blackHoleX = window.innerWidth / 2 + Math.sin(Date.now() / 2000) * 150;
+        blackHoleY = window.innerHeight / 2 + Math.cos(Date.now() / 3000) * 100;
+        bh.style.left = blackHoleX + 'px';
+        bh.style.top = blackHoleY + 'px';
+      }, 50);
+
+      setTimeout(() => {
+        blackHoleAlive = false;
+        blackHoleActive = false;
+        bh.remove();
+
+        const text = document.createElement('div');
+        text.className = 'singularity-text';
+        text.style.left = '50%';
+        text.style.top = '40%';
+        text.style.color = '#8338ec';
+        text.textContent = '💀 THE VOID HAS SPOKEN — BRAINROT PURGED 💀';
+        document.body.appendChild(text);
+        setTimeout(() => text.remove(), 5000);
+
+        setTimeout(() => {
+          const text2 = document.createElement('div');
+          text2.className = 'singularity-text';
+          text2.style.left = '50%';
+          text2.style.top = '55%';
+          text2.style.color = '#ff006e';
+          text2.style.fontSize = '3rem';
+          text2.textContent = '✨ BUT IT WILL RETURN ✨';
+          document.body.appendChild(text2);
+          setTimeout(() => text2.remove(), 4000);
+        }, 2000);
+      }, 8000);
+    }
+
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes particleFade {
+        0% { opacity: 1; transform: scale(1); }
+        100% { opacity: 0; transform: scale(0) translateY(-20px); }
+      }
+      @keyframes trailFade {
+        0% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+        100% { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(360deg) translateY(-40px); }
+      }
+    `;
+    document.head.appendChild(style);
   </script>
 </body>
 </html>
